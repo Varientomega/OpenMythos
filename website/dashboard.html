@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataFlow Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── Sidebar ──────────────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar__header">
+      <a href="index.html" class="sidebar__logo">
+        <div class="logo-icon">⚡</div>
+        <span>DataFlow</span>
+      </a>
+    </div>
+
+    <nav class="sidebar__nav">
+      <div class="sidebar__section-label">Workspace</div>
+      <div class="sidebar__link active">
+        <span class="icon">⚡</span> Compress
+      </div>
+      <div class="sidebar__link">
+        <span class="icon">📂</span> My Files
+        <span class="badge-count">7</span>
+      </div>
+      <div class="sidebar__link">
+        <span class="icon">📊</span> Analytics
+      </div>
+      <div class="sidebar__link">
+        <span class="icon">🔌</span> API Keys
+      </div>
+
+      <div class="sidebar__section-label">Account</div>
+      <div class="sidebar__link">
+        <span class="icon">💳</span> Billing
+      </div>
+      <div class="sidebar__link">
+        <span class="icon">👥</span> Team
+      </div>
+      <div class="sidebar__link">
+        <span class="icon">⚙️</span> Settings
+      </div>
+
+      <div class="sidebar__section-label">Help</div>
+      <div class="sidebar__link">
+        <span class="icon">📖</span> Documentation
+      </div>
+      <div class="sidebar__link">
+        <span class="icon">💬</span> Support
+      </div>
+    </nav>
+
+    <div class="sidebar__footer">
+      <div class="sidebar__user">
+        <div class="sidebar__avatar">AK</div>
+        <div class="sidebar__user-info">
+          <div class="sidebar__user-name">Aisha Kimura</div>
+          <div class="sidebar__user-plan">Pro Plan</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Top Bar ──────────────────────────────────────────────────────── -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <div class="topbar__title">Compress</div>
+      <div class="topbar__subtitle">Upload files and reduce their size instantly</div>
+    </div>
+    <div class="topbar__right">
+      <div class="topbar__credit-badge">
+        <span class="dot"></span>
+        412 GB remaining
+      </div>
+      <a href="index.html" class="btn btn--ghost" style="padding:8px 16px;font-size:0.85rem;">← Home</a>
+    </div>
+  </header>
+
+  <!-- ── Main ─────────────────────────────────────────────────────────── -->
+  <main class="main-content">
+
+    <!-- Plan banner -->
+    <div class="plan-banner">
+      <div class="plan-banner__left">
+        <strong>⚡ Pro Plan</strong>
+        <span>Renews June 1, 2026 · $19/month</span>
+      </div>
+      <div class="plan-banner__usage">
+        <div class="plan-banner__usage-label">
+          <span>Monthly usage</span>
+          <span>88 / 500 GB</span>
+        </div>
+        <div class="plan-banner__bar">
+          <div class="plan-banner__bar-fill"></div>
+        </div>
+      </div>
+      <a href="index.html#pricing" class="btn btn--outline" style="font-size:0.85rem;padding:8px 20px;">Upgrade</a>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-card__label">Total saved</div>
+        <div class="stat-card__value">47.2 GB</div>
+        <div class="stat-card__change">↑ 12% this week</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__label">Files processed</div>
+        <div class="stat-card__value">2,841</div>
+        <div class="stat-card__change">↑ 8% this week</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__label">Avg. ratio</div>
+        <div class="stat-card__value">73%</div>
+        <div class="stat-card__change">↑ 2% vs last month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__label">Est. cost saved</div>
+        <div class="stat-card__value">$312</div>
+        <div class="stat-card__change">↑ $48 vs last month</div>
+      </div>
+    </div>
+
+    <!-- Compression tool -->
+    <div class="compress-section">
+
+      <!-- Upload + Options -->
+      <div class="card">
+        <div class="card__header">
+          <div>
+            <div class="card__title">Compress file</div>
+            <div class="card__subtitle">Drag & drop or click to upload</div>
+          </div>
+          <span class="badge" style="font-size:0.7rem;padding:4px 10px;">Lossless</span>
+        </div>
+        <div class="card__body">
+          <div class="upload-zone" id="uploadZone">
+            <input type="file" id="fileInput" accept="*/*" />
+            <span class="upload-zone__icon">📦</span>
+            <div class="upload-zone__title">Drop your file here</div>
+            <div class="upload-zone__hint">or click to browse · Max 10 GB on Pro</div>
+            <div class="upload-zone__formats">
+              <span class="upload-zone__format-tag">JSON</span>
+              <span class="upload-zone__format-tag">CSV</span>
+              <span class="upload-zone__format-tag">TXT</span>
+              <span class="upload-zone__format-tag">LOG</span>
+              <span class="upload-zone__format-tag">XML</span>
+              <span class="upload-zone__format-tag">SQL</span>
+              <span class="upload-zone__format-tag">PDF</span>
+              <span class="upload-zone__format-tag">+ any</span>
+            </div>
+          </div>
+
+          <div class="compress-options">
+            <div class="option-row">
+              <label>Algorithm</label>
+              <div class="radio-group">
+                <button class="radio-pill active" data-algo="auto">Auto</button>
+                <button class="radio-pill" data-algo="zstd">Zstd</button>
+                <button class="radio-pill" data-algo="brotli">Brotli</button>
+                <button class="radio-pill" data-algo="lz4">LZ4</button>
+              </div>
+            </div>
+            <div class="option-row">
+              <label>Level</label>
+              <input type="range" class="level-slider" id="levelSlider" min="1" max="9" value="6" style="--value: 66%" />
+              <span class="level-value" id="levelValue">6</span>
+            </div>
+            <div class="option-row">
+              <label>Mode</label>
+              <div class="radio-group">
+                <button class="radio-pill active" data-mode="lossless">Lossless</button>
+                <button class="radio-pill" data-mode="lossy">Lossy</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress -->
+          <div class="progress-wrap" id="progressWrap">
+            <div class="progress-label">
+              <span id="progressLabel">Compressing…</span>
+              <span id="progressPct">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-bar__fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <button class="btn btn--primary compress-btn" id="compressBtn" disabled>
+            ⚡ Compress file
+          </button>
+        </div>
+      </div>
+
+      <!-- Result Panel -->
+      <div class="card">
+        <div class="card__header">
+          <div>
+            <div class="card__title">Result</div>
+            <div class="card__subtitle">Compression output &amp; download</div>
+          </div>
+        </div>
+        <div class="card__body">
+
+          <!-- Empty state -->
+          <div id="emptyState" style="text-align:center;padding:48px 24px;color:#475569;">
+            <div style="font-size:3rem;margin-bottom:16px;">📭</div>
+            <div style="font-weight:700;margin-bottom:8px;color:#64748b;">No file compressed yet</div>
+            <div style="font-size:0.85rem;">Upload a file on the left to see results here.</div>
+          </div>
+
+          <!-- Result (shown after compression) -->
+          <div class="result-panel" id="resultPanel">
+
+            <div class="result-ring">
+              <canvas id="donutChart" width="160" height="160"></canvas>
+              <div class="result-ring__center">
+                <div class="result-ring__pct" id="resultPct">—</div>
+                <div class="result-ring__label">reduced</div>
+              </div>
+            </div>
+
+            <div class="result-stats">
+              <div class="result-stat">
+                <div class="result-stat__label">Original</div>
+                <div class="result-stat__value" id="origSize">—</div>
+              </div>
+              <div class="result-stat">
+                <div class="result-stat__label">Compressed</div>
+                <div class="result-stat__value" id="compSize">—</div>
+              </div>
+              <div class="result-stat">
+                <div class="result-stat__label">Algorithm</div>
+                <div class="result-stat__value" id="usedAlgo" style="font-size:0.9rem;">—</div>
+              </div>
+              <div class="result-stat">
+                <div class="result-stat__label">Time</div>
+                <div class="result-stat__value" id="compTime">—</div>
+              </div>
+            </div>
+
+            <button class="btn btn--primary download-btn" id="downloadBtn">
+              ⬇ Download compressed file
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- History -->
+    <div class="history-section">
+      <div class="card">
+        <div class="card__header">
+          <div>
+            <div class="card__title">Recent compressions</div>
+            <div class="card__subtitle">Last 7 days</div>
+          </div>
+          <button class="btn btn--ghost" style="padding:6px 14px;font-size:0.82rem;">View all</button>
+        </div>
+        <div class="card__body" style="padding:0;">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Original</th>
+                <th>Compressed</th>
+                <th>Ratio</th>
+                <th>Algorithm</th>
+                <th>Date</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr>
+                <td><span class="file-icon"><span class="ext">JSON</span> analytics_export.json</span></td>
+                <td>248 MB</td>
+                <td>31 MB</td>
+                <td><span class="ratio-pill">87.5%</span></td>
+                <td style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:#8b5cf6;">zstd·9</td>
+                <td>May 9, 2026</td>
+                <td><button class="action-btn">↓ Re-download</button></td>
+              </tr>
+              <tr>
+                <td><span class="file-icon"><span class="ext">CSV</span> user_data_q1.csv</span></td>
+                <td>1.2 GB</td>
+                <td>180 MB</td>
+                <td><span class="ratio-pill">85.0%</span></td>
+                <td style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:#8b5cf6;">zstd·9</td>
+                <td>May 8, 2026</td>
+                <td><button class="action-btn">↓ Re-download</button></td>
+              </tr>
+              <tr>
+                <td><span class="file-icon"><span class="ext">LOG</span> server.log</span></td>
+                <td>4.8 GB</td>
+                <td>312 MB</td>
+                <td><span class="ratio-pill">93.5%</span></td>
+                <td style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:#8b5cf6;">brotli·11</td>
+                <td>May 7, 2026</td>
+                <td><button class="action-btn">↓ Re-download</button></td>
+              </tr>
+              <tr>
+                <td><span class="file-icon"><span class="ext">XML</span> sitemap_full.xml</span></td>
+                <td>88 MB</td>
+                <td>6.4 MB</td>
+                <td><span class="ratio-pill">92.7%</span></td>
+                <td style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:#8b5cf6;">brotli·11</td>
+                <td>May 5, 2026</td>
+                <td><button class="action-btn">↓ Re-download</button></td>
+              </tr>
+              <tr>
+                <td><span class="file-icon"><span class="ext">TXT</span> corpus_en.txt</span></td>
+                <td>3.1 GB</td>
+                <td>840 MB</td>
+                <td><span class="ratio-pill">72.9%</span></td>
+                <td style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:#8b5cf6;">lzma·9</td>
+                <td>May 3, 2026</td>
+                <td><button class="action-btn">↓ Re-download</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>
